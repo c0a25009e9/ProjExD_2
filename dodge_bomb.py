@@ -47,15 +47,22 @@ def gameover(screen: pg.Surface) -> None:
     pg.display.update()
     time.sleep(5)#5秒間表示
 
+
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
-    bb_imgs=[]
+    """
+    引数：なし
+    戻り値：爆弾Surfaceのリストと加速度のリストのタプル
+    10段階大きさと速度が変化するような値のリストの作成
+    """
+    bb_imgs=[] #大きさの空リスト
     for r in range(1, 11):
         bb_img = pg.Surface((20*r, 20*r))
         pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r)
         bb_img.set_colorkey((0, 0, 0))
-        bb_imgs.append(bb_img)
-    bb_accs = [a for a in range(1,11)]
+        bb_imgs.append(bb_img) #10回追加
+    bb_accs = [a for a in range(1,11)] #加速度を10回変化させる値を追加
     return bb_imgs,bb_accs
+
 
 def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     ori_kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
@@ -72,6 +79,7 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
         (+5,+5): pg.transform.rotozoom(ch_kk_img,315,1.0),#右下
     }
     return kk_dict
+
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -104,11 +112,13 @@ def main():
         
         screen.blit(bg_img, [0, 0]) 
 
-        avx = vx*bb_accs[min(tmr//500, 9)]
-        avy = vy*bb_accs[min(tmr//500, 9)]
-        bb_img=bb_imgs[min(tmr//500, 9)]
-        if bb_img !=pg.Surface((20,20)):
+        avx = vx*bb_accs[min(tmr//500, 9)] #xの値
+        avy = vy*bb_accs[min(tmr//500, 9)] #yの値
+        bb_img=bb_imgs[min(tmr//500, 9)] #大きさ
+
+        if bb_img !=pg.Surface((20,20)): #大きさが初めの状態じゃないなら変化
             bb_rct.width = bb_img.get_rect().width
+        
         key_lst = pg.key.get_pressed()
         sum_mv = [0, 0]
         # if key_lst[pg.K_UP]:
