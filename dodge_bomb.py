@@ -65,8 +65,13 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
 
 
 def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
-    ori_kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
-    ch_kk_img = pg.transform.flip(pg.image.load("fig/3.png"), True, False)
+    """
+    引数：なし
+    戻り値：rotozoomしたSurfaceを値とした辞書
+    移動量タプルと対応する画像Surfaceの辞書を返す
+    """
+    ori_kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9) #左向き、普通の状態
+    ch_kk_img = pg.transform.flip(pg.image.load("fig/3.png"), True, False) #右向き、反転状態
     kk_dict = {
         ( 0, 0): pg.transform.rotozoom(ori_kk_img,0,1.0), # キー押下がない場合
         (+5, 0): pg.transform.rotozoom(ch_kk_img,0,1.0), # 右
@@ -97,8 +102,10 @@ def main():
     vx, vy = +5, +5 #爆弾の速度
     clock = pg.time.Clock()
     tmr = 0
+
     bb_imgs,bb_accs = init_bb_imgs()
-    kk_imgs=get_kk_imgs()
+
+    kk_imgs=get_kk_imgs() #移動量タプルと対応する画像Surfaceの辞書
     
     while True:
         for event in pg.event.get():
@@ -135,7 +142,7 @@ def main():
                 sum_mv[1] += mv[1]
         kk_rct.move_ip(sum_mv)
 
-        kk_img = kk_imgs[tuple(sum_mv)]
+        kk_img = kk_imgs[tuple(sum_mv)] #辞書のキーでrotozoomを取り出す
 
         if check_bound(kk_rct) != (True,True):
             kk_rct.move_ip(-sum_mv[0],-sum_mv[1])
