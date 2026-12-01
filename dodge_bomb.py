@@ -24,18 +24,28 @@ def check_bound(rct: pg.Rect) -> tuple[bool,bool]:
     return yoko, tate
 
 def gameover(screen: pg.Surface) -> None:
+    """
+    引数：screenサーフェス
+    戻り値：なし
+    黒い矩形と文字と画像を合わせたゲームオーバー画面
+    """
+    #画面
     blbg_img = pg.Surface((WIDTH, HEIGHT)) #四角用のサーフェス
+    #黒の背景
     pg.draw.rect(blbg_img,(0,0,0),pg.Rect(0,0,WIDTH,HEIGHT),) #黒い四角
     blbg_img.set_alpha(220) #透明度
+    #文字
     fonto = pg.font.Font(None,80)
     txt = fonto.render("Game Over",True, (255,255,255))
     blbg_img.blit(txt,[415,HEIGHT/2])
+    #こうかとんの画像
     kk2_img=pg.image.load("fig/8.png")
     blbg_img.blit(kk2_img,[WIDTH/3,HEIGHT/2])
     blbg_img.blit(kk2_img,[WIDTH*2/3,HEIGHT/2])
+    #画面surfaceをscreenにblit
     screen.blit(blbg_img,[0,0])
     pg.display.update()
-    time.sleep(5)
+    time.sleep(5)#5秒間表示
 
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     bb_imgs=[]
@@ -86,7 +96,8 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT: 
                 return
-
+            
+        #爆弾に衝突したら、ゲームオーバーの画面を呼び出す
         if kk_rct.colliderect(bb_rct):
             gameover(screen)
             return #ゲームオーバー
