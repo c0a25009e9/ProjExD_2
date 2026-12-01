@@ -17,9 +17,9 @@ def check_bound(rct: pg.Rect) -> tuple[bool,bool]:
     画面内ならTrue，画面外ならFalse
     """
     yoko,tate=True,True
-    if rct.left < 0 or WIDTH < rct.right: # 横方向判定
+    if rct.left < 0 or WIDTH < rct.right:  # 横方向判定
         yoko = False
-    if rct.top < 0 or HEIGHT < rct.bottom: # 縦方向判定
+    if rct.top < 0 or HEIGHT < rct.bottom:  # 縦方向判定
         tate = False
     return yoko, tate
 
@@ -30,10 +30,10 @@ def gameover(screen: pg.Surface) -> None:
     黒い矩形と文字と画像を合わせたゲームオーバー画面
     """
     #画面
-    blbg_img = pg.Surface((WIDTH, HEIGHT)) #四角用のサーフェス
+    blbg_img = pg.Surface((WIDTH, HEIGHT))  #四角用のサーフェス
     #黒の背景
-    pg.draw.rect(blbg_img,(0,0,0),pg.Rect(0,0,WIDTH,HEIGHT),) #黒い四角
-    blbg_img.set_alpha(220) #透明度
+    pg.draw.rect(blbg_img,(0,0,0),pg.Rect(0,0,WIDTH,HEIGHT),)  #黒い四角
+    blbg_img.set_alpha(220)  #透明度
     #文字
     fonto = pg.font.Font(None,80)
     txt = fonto.render("Game Over",True, (255,255,255))
@@ -45,7 +45,7 @@ def gameover(screen: pg.Surface) -> None:
     #画面surfaceをscreenにblit
     screen.blit(blbg_img,[0,0])
     pg.display.update()
-    time.sleep(5)#5秒間表示
+    time.sleep(5)  #5秒間表示
 
 
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
@@ -54,13 +54,13 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     戻り値：爆弾Surfaceのリストと加速度のリストのタプル
     10段階大きさと速度が変化するような値のリストの作成
     """
-    bb_imgs=[] #大きさの空リスト
+    bb_imgs=[]  #大きさの空リスト
     for r in range(1, 11):
         bb_img = pg.Surface((20*r, 20*r))
         pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r)
         bb_img.set_colorkey((0, 0, 0))
-        bb_imgs.append(bb_img) #10回追加
-    bb_accs = [a for a in range(1,11)] #加速度を10回変化させる値を追加
+        bb_imgs.append(bb_img)  #10回追加
+    bb_accs = [a for a in range(1,11)]  #加速度を10回変化させる値を追加
     return bb_imgs,bb_accs
 
 
@@ -73,15 +73,15 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     ori_kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9) #左向き、普通の状態
     ch_kk_img = pg.transform.flip(pg.image.load("fig/3.png"), True, False) #右向き、反転状態
     kk_dict = {
-        ( 0, 0): pg.transform.rotozoom(ori_kk_img,0,1.0), # キー押下がない場合
-        (+5, 0): pg.transform.rotozoom(ch_kk_img,0,1.0), # 右
-        (+5,-5): pg.transform.rotozoom(ch_kk_img,45,1.0), # 右上
-        ( 0,-5): pg.transform.rotozoom(ch_kk_img,90,1.0),#上
-        (-5,-5): pg.transform.rotozoom(ori_kk_img,315,1.0),#左上
-        (-5, 0): pg.transform.rotozoom(ori_kk_img,0,1.0),#左
-        (-5,+5): pg.transform.rotozoom(ori_kk_img,45,1.0),#左下
-        ( 0,+5): pg.transform.rotozoom(ch_kk_img,270,1.0),#下
-        (+5,+5): pg.transform.rotozoom(ch_kk_img,315,1.0),#右下
+        ( 0, 0): pg.transform.rotozoom(ori_kk_img,0,1.0),  # キー押下がない場合
+        (+5, 0): pg.transform.rotozoom(ch_kk_img,0,1.0),  # 右
+        (+5,-5): pg.transform.rotozoom(ch_kk_img,45,1.0),  # 右上
+        ( 0,-5): pg.transform.rotozoom(ch_kk_img,90,1.0),  #上
+        (-5,-5): pg.transform.rotozoom(ori_kk_img,315,1.0),  #左上
+        (-5, 0): pg.transform.rotozoom(ori_kk_img,0,1.0),  #左
+        (-5,+5): pg.transform.rotozoom(ori_kk_img,45,1.0),  #左下
+        ( 0,+5): pg.transform.rotozoom(ch_kk_img,270,1.0),  #下
+        (+5,+5): pg.transform.rotozoom(ch_kk_img,315,1.0),  #右下
     }
     return kk_dict
 
@@ -96,16 +96,16 @@ def main():
     bb_img = pg.Surface((20, 20))
     pg.draw.circle(bb_img,(255,0,0),(10,10),10)
     bb_img.set_colorkey((0, 0, 0))
-    bb_rct = bb_img.get_rect() #爆弾RECTの状態
+    bb_rct = bb_img.get_rect()  #爆弾RECTの状態
     bb_rct.centerx = random.randint(0, WIDTH)
     bb_rct.centery = random.randint(0, HEIGHT)
-    vx, vy = +5, +5 #爆弾の速度
+    vx, vy = +5, +5  #爆弾の速度
     clock = pg.time.Clock()
     tmr = 0
 
     bb_imgs,bb_accs = init_bb_imgs()
 
-    kk_imgs=get_kk_imgs() #移動量タプルと対応する画像Surfaceの辞書
+    kk_imgs=get_kk_imgs()  #移動量タプルと対応する画像Surfaceの辞書
     
     while True:
         for event in pg.event.get():
@@ -115,15 +115,15 @@ def main():
         #爆弾に衝突したら、ゲームオーバーの画面を呼び出す
         if kk_rct.colliderect(bb_rct):
             gameover(screen)
-            return #ゲームオーバー
+            return  #ゲームオーバー
         
         screen.blit(bg_img, [0, 0]) 
 
-        avx = vx*bb_accs[min(tmr//500, 9)] #xの値
-        avy = vy*bb_accs[min(tmr//500, 9)] #yの値
-        bb_img=bb_imgs[min(tmr//500, 9)] #大きさ
+        avx = vx*bb_accs[min(tmr//500, 9)]  #xの値
+        avy = vy*bb_accs[min(tmr//500, 9)]  #yの値
+        bb_img=bb_imgs[min(tmr//500, 9)]  #大きさ
 
-        if bb_img !=pg.Surface((20,20)): #大きさが初めの状態じゃないなら変化
+        if bb_img !=pg.Surface((20,20)):  #大きさが初めの状態じゃないなら変化
             bb_rct.width = bb_img.get_rect().width
         
         key_lst = pg.key.get_pressed()
@@ -142,7 +142,7 @@ def main():
                 sum_mv[1] += mv[1]
         kk_rct.move_ip(sum_mv)
 
-        kk_img = kk_imgs[tuple(sum_mv)] #辞書のキーでrotozoomを取り出す
+        kk_img = kk_imgs[tuple(sum_mv)]  #辞書のキーでrotozoomを取り出す
 
         if check_bound(kk_rct) != (True,True):
             kk_rct.move_ip(-sum_mv[0],-sum_mv[1])
